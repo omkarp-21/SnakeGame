@@ -8,5 +8,6 @@ private:
 	sf::Font m_font;
 
 public:
+	ResourceManager();
 	sf::Font& getFont();
 };

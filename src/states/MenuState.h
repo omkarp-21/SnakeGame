@@ -11,9 +11,12 @@ class MenuState : public IGameState
 {
 private:
 	std::vector<sf::Text> m_textVector;
+	sf::Font &m_font;
 	IGameContext &m_context;
-	ResourceManager m_resources;
+	ResourceManager &m_resources;
+
 	int m_currentIndex;
+	int m_prevIndex;
 
 public:
 	MenuState(IGameContext &context, ResourceManager &resources);

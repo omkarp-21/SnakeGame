@@ -74,6 +74,12 @@ void Game::requestStateChange(StateId id)
 
 }
 
+void Game::requestQuit()
+{
+	std::cout << "Closing Window..." << std::endl;
+	m_window.close();
+}
+
 ResourceManager& Game::getResources()
 {
 	return m_resources;

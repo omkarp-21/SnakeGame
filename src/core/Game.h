@@ -31,5 +31,6 @@ public:
 	Game();
 	void run();
 	void requestStateChange(StateId id);
+	void requestQuit();
 	ResourceManager& getResources();
 };

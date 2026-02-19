@@ -12,6 +12,7 @@ public:
 		GameOver
 	};
 	virtual void requestStateChange(StateId id) = 0;
+	virtual void requestQuit() = 0;
 	virtual ResourceManager& getResources() = 0;
 	virtual ~IGameContext() = default;
 };
