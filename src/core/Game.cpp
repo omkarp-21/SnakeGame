@@ -2,21 +2,23 @@
 #include <optional>
 
 #include "Game.h"
+#include "../states/MenuState.h"
 
 Game::Game()
 {
-
+	m_window = sf::RenderWindow(sf::VideoMode({ 800, 600 }), "SFML window");
+	m_currentState = std::make_unique<MenuState>(*this, m_resources);
 }
 
 void Game::run()
 {
 	float dt = clock.restart().asSeconds();
-	processEvent();
-	update(dt);
-	render();
+	ProcessEvent();
+	Update(dt);
+	Render();
 }
 
-void Game::processEvent()
+void Game::ProcessEvent()
 {
 	while (m_window.isOpen())
 	{
@@ -32,12 +34,12 @@ void Game::processEvent()
 	}
 }
 
-void Game::update(float dt)
+void Game::Update(float dt)
 {
 	m_currentState->update(dt);
 }
 
-void Game::render()
+void Game::Render()
 {
 	m_currentState->render(m_window);
 }

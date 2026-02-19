@@ -19,9 +19,9 @@ private:
 	std::unique_ptr<IGameState> m_currentState;
 
 	//System Functions
-	void processEvent();
-	void update(float dt);
-	void render();
+	void ProcessEvent();
+	void Update(float dt);
+	void Render();
 
 public:
 	Game();

@@ -1,40 +1,7 @@
-﻿#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <iostream>
+﻿#include "core/Game.h"
 
 int main()
 {
-    // Create the main window
-    sf::RenderWindow window(sf::VideoMode({ 800, 600 }), "SFML window");
-
-
-    // Create a graphical text to display
-    sf::Font font;
-    if (!font.openFromFile("assets/fonts/arial.ttf")) 
-    {
-        std::cerr << "Failed to Load font" << std::endl;
-    }
-    sf::Text text(font, "Hello SFML", 50);
-
-
-    // Start the game loop
-    while (window.isOpen())
-    {
-        // Process events
-        while (const std::optional event = window.pollEvent())
-        {
-            // Close window: exit
-            if (event->is<sf::Event::Closed>())
-                window.close();
-        }
-
-        // Clear screen
-        window.clear();
-
-        // Draw the string
-        window.draw(text);
-
-        // Update the window
-        window.display();
-    }
+    Game game;
+    game.run();
 }
