@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.vcxproj*
+*.sln*
+*.suo
+
+# Build directories
+out/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Compiled files
+*.exe
+*.dll
+*.obj
+*.pdb
+
+# User files
+*.user
