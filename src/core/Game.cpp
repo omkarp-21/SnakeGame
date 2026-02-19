@@ -4,33 +4,34 @@
 #include "Game.h"
 #include "../states/MenuState.h"
 
-Game::Game()
+Game::Game() 
+	: m_window(sf::VideoMode({ 800,600 }), "SnakeGame")
 {
-	m_window = sf::RenderWindow(sf::VideoMode({ 800, 600 }), "SFML window");
 	m_currentState = std::make_unique<MenuState>(*this, m_resources);
 }
 
 void Game::run()
 {
-	float dt = clock.restart().asSeconds();
-	ProcessEvent();
-	Update(dt);
-	Render();
+	float dt = 0;
+	while (m_window.isOpen())
+	{
+		dt = clock.restart().asSeconds();
+		ProcessEvent();
+		Update(dt);
+		Render();
+	}
 }
 
 void Game::ProcessEvent()
 {
-	while (m_window.isOpen())
+	while (const std::optional<sf::Event> event = m_window.pollEvent())
 	{
-		while (const std::optional<sf::Event> event = m_window.pollEvent())
+		if (event->is<sf::Event::Closed>())
 		{
-			if (event->is<sf::Event::Closed>())
-			{
-				std::cout << "Closing Window..." << std::endl;
-				m_window.close();
-			}
-			m_currentState->handleEvent(*event);
+			std::cout << "Closing Window..." << std::endl;
+			m_window.close();
 		}
+		m_currentState->handleEvent(*event);
 	}
 }
 
