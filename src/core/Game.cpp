@@ -1,13 +1,16 @@
 #include <iostream>
 #include <optional>
+#include <utility>
 
 #include "Game.h"
 #include "../states/MenuState.h"
+#include "../states/PlayState.h"
+#include "../states/GameOverState.h"
 
 Game::Game() 
 	: m_window(sf::VideoMode({ 800,600 }), "SnakeGame")
 {
-	m_currentState = std::make_unique<MenuState>(*this, m_resources);
+	
 }
 
 void Game::run()
@@ -43,4 +46,28 @@ void Game::Update(float dt)
 void Game::Render()
 {
 	m_currentState->render(m_window);
+}
+
+void Game::changeState(std::unique_ptr<IGameState> newState)
+{
+	m_currentState = std::move(newState);
+}
+
+void Game::requestStateChange(StateId id)
+{
+	switch (id)
+	{
+	case Game::Menu:
+		m_currentState = std::make_unique<MenuState>(*this, m_resources);
+		break;
+
+	case Game::Play:
+		m_currentState = std::make_unique<PlayState>(*this, m_resources);
+		break;
+
+	case Game::GameOver:
+		m_currentState = std::make_unique<GameOverState>(*this, m_resources);
+		break;
+	}
+
 }

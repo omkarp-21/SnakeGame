@@ -7,8 +7,9 @@
 
 #include "../utils/ResourceManager.h"
 #include "../states/IGameState.h"
+#include "IGameContext.h"
 
-class Game 
+class Game : public IGameContext
 {
 private:
 	sf::RenderWindow m_window;
@@ -23,7 +24,12 @@ private:
 	void Update(float dt);
 	void Render();
 
+	//Helper Functions
+	void changeState(std::unique_ptr<IGameState> newState);
+
 public:
 	Game();
 	void run();
+	void requestStateChange(StateId id);
+	ResourceManager& getResources();
 };
