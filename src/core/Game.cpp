@@ -45,7 +45,9 @@ void Game::Update(float dt)
 
 void Game::Render()
 {
+	m_window.clear();
 	m_currentState->render(m_window);
+	m_window.display();
 }
 
 void Game::changeState(std::unique_ptr<IGameState> newState)
@@ -58,15 +60,15 @@ void Game::requestStateChange(StateId id)
 	switch (id)
 	{
 	case Game::Menu:
-		m_currentState = std::make_unique<MenuState>(*this, m_resources);
+		changeState(std::make_unique<MenuState>(*this, m_resources));
 		break;
 
 	case Game::Play:
-		m_currentState = std::make_unique<PlayState>(*this, m_resources);
+		changeState(std::make_unique<PlayState>(*this, m_resources));
 		break;
 
 	case Game::GameOver:
-		m_currentState = std::make_unique<GameOverState>(*this, m_resources);
+		changeState(std::make_unique<GameOverState>(*this, m_resources));
 		break;
 	}
 
