@@ -10,7 +10,7 @@
 Game::Game() 
 	: m_window(sf::VideoMode({ 800,600 }), "SnakeGame")
 {
-	
+	requestStateChange(Game::Menu);
 }
 
 void Game::run()
@@ -70,4 +70,9 @@ void Game::requestStateChange(StateId id)
 		break;
 	}
 
+}
+
+ResourceManager& Game::getResources()
+{
+	return m_resources;
 }
