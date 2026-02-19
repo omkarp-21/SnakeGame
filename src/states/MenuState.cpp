@@ -1,6 +1,6 @@
 #include "MenuState.h"
 
-MenuState::MenuState(Game& game, ResourceManager& resources) 
+MenuState::MenuState(IGameContext& context, ResourceManager& resources)
 {
 
 }

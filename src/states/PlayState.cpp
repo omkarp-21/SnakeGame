@@ -1,6 +1,6 @@
 #include "PlayState.h"
 
-PlayState::PlayState(Game& game, ResourceManager& resources)
+PlayState::PlayState(IGameContext& context, ResourceManager& resources)
 {
 
 }

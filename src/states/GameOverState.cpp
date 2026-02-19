@@ -1,6 +1,6 @@
 #include "GameOverState.h"
 
-GameOverState::GameOverState(Game& game, ResourceManager& resources)
+GameOverState::GameOverState(IGameContext& context, ResourceManager& resources)
 {
 
 }
