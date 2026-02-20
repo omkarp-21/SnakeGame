@@ -10,8 +10,11 @@
 class MenuState : public IGameState
 {
 private:
-	std::vector<sf::Text> m_textVector;
+	sf::Text m_title;
+	std::vector<sf::Text> m_options;
+
 	sf::Font &m_font;
+
 	IGameContext &m_context;
 	ResourceManager &m_resources;
 
@@ -29,6 +32,7 @@ private:
 	//Helper Functions
 	void rebuildMenu();
 	void highlightSelection();
+	void layout(const sf::Vector2u &windowSize);
 
 public:
 	MenuState(IGameContext &context, ResourceManager &resources);
