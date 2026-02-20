@@ -18,6 +18,18 @@ private:
 	int m_currentIndex;
 	int m_prevIndex;
 
+	enum class MenuMode
+	{
+		Main,
+		ConfirmExit
+	};
+
+	MenuMode m_mode;
+
+	//Helper Functions
+	void rebuildMenu();
+	void highlightSelection();
+
 public:
 	MenuState(IGameContext &context, ResourceManager &resources);
 	void handleEvent(const sf::Event& event);
