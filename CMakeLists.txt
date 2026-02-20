@@ -16,7 +16,7 @@ find_package(SFML CONFIG REQUIRED COMPONENTS Graphics Window System Audio)
 
 
 # Add source to this project's executable.
-add_executable (SnakeGame "src/main.cpp" "src/core/Game.cpp" "src/core/Game.h" "src/utils/ResourceManager.cpp" "src/utils/ResourceManager.h" "src/states/IGameState.h" "src/states/MenuState.cpp" "src/states/MenuState.h"  "src/core/IGameContext.h" "src/states/PlayState.h" "src/states/PlayState.cpp" "src/states/GameOverState.h" "src/states/GameOverState.cpp")
+add_executable (SnakeGame "src/main.cpp" "src/core/Game.cpp" "src/core/Game.h" "src/utils/ResourceManager.cpp" "src/utils/ResourceManager.h" "src/states/IGameState.h" "src/states/MenuState.cpp" "src/states/MenuState.h"  "src/core/IGameContext.h" "src/states/PlayState.h" "src/states/PlayState.cpp" "src/states/GameOverState.h" "src/states/GameOverState.cpp" "src/entities/Snake.h" "src/entities/Snake.cpp" "src/entities/Food.h" "src/entities/Food.cpp")
 
 # Copy the "assets" directory from source to the build directory after building "SnakeGame"
 add_custom_command(

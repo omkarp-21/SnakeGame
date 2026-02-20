@@ -10,6 +10,7 @@
 Game::Game() 
 	: m_window(sf::VideoMode({ 800,600 }), "SnakeGame")
 {
+	m_baseResolution = { 800, 600 };
 	requestStateChange(Game::Menu);
 }
 
@@ -37,7 +38,9 @@ void Game::ProcessEvent()
 		else if (const auto* resized = event->getIf<sf::Event::Resized>())
 		{
 			sf::FloatRect visibleArea({ 0.f, 0.f }, sf::Vector2f(resized->size));
-			m_window.setView(sf::View(visibleArea));
+			sf::View view(visibleArea);
+			
+			m_window.setView(view);
 
 			std::cout << "New width: " << resized->size.x << std::endl;
 			std::cout << "New height: " << resized->size.y << std::endl;

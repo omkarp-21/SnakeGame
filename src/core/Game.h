@@ -19,6 +19,8 @@ private:
 
 	std::unique_ptr<IGameState> m_currentState;
 
+	sf::Vector2f m_baseResolution;
+
 	//System Functions
 	void ProcessEvent();
 	void Update(float dt);
@@ -33,4 +35,5 @@ public:
 	void requestStateChange(StateId id);
 	void requestQuit();
 	ResourceManager& getResources();
+	sf::Vector2f getBaseResolution();
 };
