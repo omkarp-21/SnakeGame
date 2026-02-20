@@ -34,6 +34,14 @@ void Game::ProcessEvent()
 			std::cout << "Closing Window..." << std::endl;
 			m_window.close();
 		}
+		else if (const auto* resized = event->getIf<sf::Event::Resized>())
+		{
+			sf::FloatRect visibleArea({ 0.f, 0.f }, sf::Vector2f(resized->size));
+			m_window.setView(sf::View(visibleArea));
+
+			std::cout << "New width: " << resized->size.x << std::endl;
+			std::cout << "New height: " << resized->size.y << std::endl;
+		}
 		m_currentState->handleEvent(*event);
 	}
 }

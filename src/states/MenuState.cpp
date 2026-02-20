@@ -16,10 +16,15 @@ MenuState::MenuState(IGameContext& context, ResourceManager& resources)
 
 void MenuState::handleEvent(const sf::Event& event)
 {
+	// Resize Event
+	if (const auto* newSize = event.getIf<sf::Event::Resized>())
+		updateLayout(newSize->size);
+
+	// Keypress Events
 	const auto* keyPressed = event.getIf<sf::Event::KeyPressed>();
 	if (!keyPressed) 
 		return;
-	else if (keyPressed->scancode == sf::Keyboard::Scancode::Down)
+	if (keyPressed->scancode == sf::Keyboard::Scancode::Down)
 	{
 		m_prevIndex = m_currentIndex;
 		m_currentIndex = (m_currentIndex + 1) % (m_options.size());
@@ -71,7 +76,8 @@ void MenuState::update(float dt)
 void MenuState::render(sf::RenderWindow& window)
 {
 	const sf::Vector2u windowSize = window.getSize();
-	layout(windowSize);
+	
+	updateLayout(windowSize);
 
 	window.draw(m_title);
 	for (auto& text : m_options)
@@ -122,7 +128,7 @@ void MenuState::highlightSelection()
 	m_options[m_currentIndex].setFillColor(sf::Color::Cyan);
 }
 
-void MenuState::layout(const sf::Vector2u& windowSize)
+void MenuState::updateLayout(const sf::Vector2u& windowSize)
 {
 	// Title
 	m_title.setPosition({ windowSize.x / 2.0f, windowSize.y / 4.0f});

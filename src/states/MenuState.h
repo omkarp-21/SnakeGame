@@ -32,7 +32,7 @@ private:
 	//Helper Functions
 	void rebuildMenu();
 	void highlightSelection();
-	void layout(const sf::Vector2u &windowSize);
+	void updateLayout(const sf::Vector2u &windowSize);
 
 public:
 	MenuState(IGameContext &context, ResourceManager &resources);
