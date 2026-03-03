@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <random>
 
 #include "IGameState.h"
 #include "../core/IGameContext.h"
@@ -30,9 +31,17 @@ private:
 	float m_moveTimer;
 	float m_moveInterval;
 
+	std::mt19937 m_rng;
+
+	// Collision Functions
+	void checkWallCollision();
+	void checkSelfCollision();
+	void checkFoodCollision();
+
 	// Helper Functions
 	void drawGridLines(sf::RenderWindow& window);
 	void drawSnake(sf::RenderWindow& window);
+	void drawFood(sf::RenderWindow& window);
 
 public:
 	PlayState(IGameContext& context, ResourceManager& resources);

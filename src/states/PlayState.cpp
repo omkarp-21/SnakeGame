@@ -1,14 +1,18 @@
 #include <algorithm>
 #include <iostream>
 #include <cmath>
+#include <ctime>
 
 #include <SFML/Graphics.hpp>
 
 #include "PlayState.h"
 
 PlayState::PlayState(IGameContext& context, ResourceManager& resources)
-	: m_context(context), m_resources(resources), m_font(resources.getFont()), m_moveTimer(0), m_moveInterval(0), m_isPaused(false), m_score(0)
+	: m_context(context), m_resources(resources), m_font(resources.getFont()), m_moveTimer(0), m_moveInterval(0.15f), m_isPaused(false), m_score(0)
 {
+	std::random_device rd;
+	m_rng = std::mt19937(rd());
+
 	m_gridWidth = 20;
 	m_gridHeight = 20;
 
@@ -29,23 +33,64 @@ PlayState::PlayState(IGameContext& context, ResourceManager& resources)
 	std::cout << m_gridOffset.x << ' ' << m_gridOffset.y << '\n';
 
 	m_snake = std::make_unique<Snake>(sf::Vector2i(m_gridWidth / 2, m_gridHeight / 2));
-	m_food = std::make_unique<Food>();
-		
+	m_food = std::make_unique<Food>(sf::Vector2i(m_gridWidth, m_gridHeight));
+	m_food->spawnFood(m_rng);
 }
 
 void PlayState::handleEvent(const sf::Event& event)
 {
-
+	// Keypress Events
+	const auto* keyPressed = event.getIf<sf::Event::KeyPressed>();
+	if (!keyPressed)
+		return;
+	if (keyPressed->scancode == sf::Keyboard::Scancode::Up)
+	{
+		m_snake->setDirection({ 0, -1 });
+	}
+	else if (keyPressed->scancode == sf::Keyboard::Scancode::Down)
+	{
+		m_snake->setDirection({ 0, 1 });
+	}
+	else if (keyPressed->scancode == sf::Keyboard::Scancode::Left)
+	{
+		m_snake->setDirection({ -1, 0 });
+	}
+	else if (keyPressed->scancode == sf::Keyboard::Scancode::Right)
+	{
+		m_snake->setDirection({ 1, 0 });
+	}
+	else if (keyPressed->scancode == sf::Keyboard::Scancode::P)
+	{
+		m_isPaused = !m_isPaused;
+	}
+	else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
+	{
+		m_context.requestStateChange(IGameContext::Menu);
+	}
 }
 
 void PlayState::update(float dt)
 {
+	if (m_isPaused) return;
 
+	m_moveTimer += dt;
+	while (m_moveTimer >= m_moveInterval)
+	{
+		m_snake->move();
+
+		// Collisions
+		checkWallCollision();
+		checkSelfCollision();
+		checkFoodCollision();
+
+		m_moveTimer -= m_moveInterval;
+	}
 }
 
 void PlayState::render(sf::RenderWindow& window)
 {
 	drawGridLines(window);
+	drawFood(window);
 	drawSnake(window);
 }
 
@@ -82,6 +127,19 @@ void PlayState::drawGridLines(sf::RenderWindow& window)
 	window.draw(hLines);
 }
 
+void PlayState::drawFood(sf::RenderWindow& window)
+{
+	sf::Vector2i foodLoc = m_food->getLocation();
+	sf::RectangleShape rect;
+
+	float pixelX = m_gridOffset.x + foodLoc.x * m_cellSize;
+	float pixelY = m_gridOffset.y + foodLoc.y * m_cellSize;
+	rect.setPosition({ pixelX, pixelY });
+	rect.setSize({ m_cellSize * 1.0f, m_cellSize * 1.0f });
+	rect.setFillColor(sf::Color::Red);
+	window.draw(rect);
+}
+
 void PlayState::drawSnake(sf::RenderWindow& window)
 {
 	std::deque<sf::Vector2i> snakeBody = m_snake->getBody();
@@ -94,5 +152,61 @@ void PlayState::drawSnake(sf::RenderWindow& window)
 		rect.setSize({ m_cellSize * 1.0f, m_cellSize * 1.0f });
 		rect.setFillColor(sf::Color::Green);
 		window.draw(rect);
+	}
+}
+
+void PlayState::checkWallCollision()
+{
+	sf::Vector2i snakeHead = m_snake->getHeadPosition();
+	if (snakeHead.x < 0 || snakeHead.x >= m_gridWidth || snakeHead.y < 0 || snakeHead.y >= m_gridHeight)
+	{
+		m_context.requestStateChange(IGameContext::GameOver);
+	}
+}
+
+void PlayState::checkSelfCollision()
+{
+	sf::Vector2i snakeHead = m_snake->getHeadPosition();
+	std::deque<sf::Vector2i> snakeBody = m_snake->getBody();
+	int ct = 0;
+	for (sf::Vector2i& cell : snakeBody)
+	{
+		if (snakeHead == cell) ct++;
+	}
+	if (ct >= 2)
+	{
+		m_context.requestStateChange(IGameContext::GameOver);
+	}
+}
+
+void PlayState::checkFoodCollision()
+{
+	sf::Vector2i snakeHead = m_snake->getHeadPosition();
+	std::deque<sf::Vector2i> snakeBody = m_snake->getBody();
+	sf::Vector2i foodLoc = m_food->getLocation();
+
+	if (snakeHead == foodLoc)
+	{
+		m_snake->grow();
+		m_food->spawnFood(m_rng);
+		foodLoc = m_food->getLocation();
+		while (true)
+		{
+			bool spawnedOnSnake = false;
+			for (sf::Vector2i& cell : snakeBody)
+			{
+				if (foodLoc == cell)
+				{
+					spawnedOnSnake = true;
+					break;
+				}
+			}
+			if (spawnedOnSnake)
+			{
+				m_food->spawnFood(m_rng);
+				foodLoc = m_food->getLocation();
+			}
+			else break;
+		}
 	}
 }

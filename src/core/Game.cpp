@@ -11,7 +11,10 @@ Game::Game()
 	: m_window(sf::VideoMode({ 800,600 }), "SnakeGame")
 {
 	m_baseResolution = { 800, 600 };
-	requestStateChange(Game::Menu);
+
+	m_hasPendingStateChange = true;
+	m_pendingStateChange = std::make_unique<MenuState>(*this, m_resources);
+	changeState();
 }
 
 void Game::run()
@@ -23,6 +26,7 @@ void Game::run()
 		ProcessEvent();
 		Update(dt);
 		Render();
+		if (m_hasPendingStateChange) changeState();
 	}
 }
 
@@ -61,28 +65,29 @@ void Game::Render()
 	m_window.display();
 }
 
-void Game::changeState(std::unique_ptr<IGameState> newState)
+void Game::changeState()
 {
-	m_currentState = std::move(newState);
+	m_currentState = std::move(m_pendingStateChange);
+	m_hasPendingStateChange = false;
 }
 
 void Game::requestStateChange(StateId id)
 {
+	m_hasPendingStateChange = true;
 	switch (id)
 	{
 	case Game::Menu:
-		changeState(std::make_unique<MenuState>(*this, m_resources));
+		m_pendingStateChange = std::make_unique<MenuState>(*this, m_resources);
 		break;
 
 	case Game::Play:
-		changeState(std::make_unique<PlayState>(*this, m_resources));
+		m_pendingStateChange = std::make_unique<PlayState>(*this, m_resources);
 		break;
 
 	case Game::GameOver:
-		changeState(std::make_unique<GameOverState>(*this, m_resources));
+		m_pendingStateChange = std::make_unique<GameOverState>(*this, m_resources);
 		break;
 	}
-
 }
 
 void Game::requestQuit()

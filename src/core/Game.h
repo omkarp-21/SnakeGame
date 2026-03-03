@@ -21,13 +21,16 @@ private:
 
 	sf::Vector2f m_baseResolution;
 
+	bool m_hasPendingStateChange;
+	std::unique_ptr<IGameState> m_pendingStateChange;
+
 	//System Functions
 	void ProcessEvent();
 	void Update(float dt);
 	void Render();
 
 	//Helper Functions
-	void changeState(std::unique_ptr<IGameState> newState);
+	void changeState();
 
 public:
 	Game();
