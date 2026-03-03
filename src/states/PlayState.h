@@ -30,6 +30,9 @@ private:
 	float m_moveTimer;
 	float m_moveInterval;
 
+	// Helper Functions
+	void drawGridLines(sf::RenderWindow& window);
+
 public:
 	PlayState(IGameContext& context, ResourceManager& resources);
 	void handleEvent(const sf::Event& event);

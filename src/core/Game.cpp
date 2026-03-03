@@ -95,3 +95,8 @@ ResourceManager& Game::getResources()
 {
 	return m_resources;
 }
+
+sf::Vector2f Game::getBaseResolution()
+{
+	return sf::Vector2f(m_baseResolution.x, m_baseResolution.y);
+}
