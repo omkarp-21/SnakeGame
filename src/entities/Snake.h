@@ -10,6 +10,7 @@ class Snake
 	sf::Vector2i m_nextDirection;
 
 public:
+	Snake(sf::Vector2i startPos);
 	void move();
 	void grow();
 	void setDirection(sf::Vector2i newDirection);

@@ -32,6 +32,7 @@ private:
 
 	// Helper Functions
 	void drawGridLines(sf::RenderWindow& window);
+	void drawSnake(sf::RenderWindow& window);
 
 public:
 	PlayState(IGameContext& context, ResourceManager& resources);

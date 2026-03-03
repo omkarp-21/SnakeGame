@@ -9,9 +9,6 @@
 PlayState::PlayState(IGameContext& context, ResourceManager& resources)
 	: m_context(context), m_resources(resources), m_font(resources.getFont()), m_moveTimer(0), m_moveInterval(0), m_isPaused(false), m_score(0)
 {
-	m_snake = std::make_unique<Snake>();
-	m_food = std::make_unique<Food>();
-
 	m_gridWidth = 20;
 	m_gridHeight = 20;
 
@@ -30,6 +27,9 @@ PlayState::PlayState(IGameContext& context, ResourceManager& resources)
 	std::cout << m_cellSize << '\n';
 	std::cout << gridPixelWidth << ' ' << gridPixelHeight << '\n';
 	std::cout << m_gridOffset.x << ' ' << m_gridOffset.y << '\n';
+
+	m_snake = std::make_unique<Snake>(sf::Vector2i(m_gridWidth / 2, m_gridHeight / 2));
+	m_food = std::make_unique<Food>();
 		
 }
 
@@ -46,6 +46,7 @@ void PlayState::update(float dt)
 void PlayState::render(sf::RenderWindow& window)
 {
 	drawGridLines(window);
+	drawSnake(window);
 }
 
 void PlayState::drawGridLines(sf::RenderWindow& window)
@@ -79,4 +80,19 @@ void PlayState::drawGridLines(sf::RenderWindow& window)
 
 	window.draw(vLines);
 	window.draw(hLines);
+}
+
+void PlayState::drawSnake(sf::RenderWindow& window)
+{
+	std::deque<sf::Vector2i> snakeBody = m_snake->getBody();
+	sf::RectangleShape rect;
+	for (sf::Vector2i& cell : snakeBody)
+	{
+		float pixelX = m_gridOffset.x + cell.x * m_cellSize;
+		float pixelY = m_gridOffset.y + cell.y * m_cellSize;
+		rect.setPosition({ pixelX, pixelY });
+		rect.setSize({ m_cellSize * 1.0f, m_cellSize * 1.0f });
+		rect.setFillColor(sf::Color::Green);
+		window.draw(rect);
+	}
 }
